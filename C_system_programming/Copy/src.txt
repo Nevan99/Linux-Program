@@ -1,0 +1,16 @@
+A custom write function like robust_write is needed in this file to ensure that all data read from the input is reliably written to the output, even in the presence of interruptions or partial writes.
+
+Why not just use write() directly?
+The standard write() system call may write fewer bytes than requested, especially for large buffers or when system resources are limited.
+write() can be interrupted by signals (e.g., EINTR), causing it to stop before all data is written.
+If you only call write() once, you risk losing data if not all bytes are written.
+What does robust_write solve?
+It loops until all bytes are written, handling cases where write() writes only part of the buffer.
+It automatically retries if interrupted by a signal.
+It returns an error only if a real write failure occurs.
+Why is this important for a cat-like program?
+The goal is to copy the entire contents of a file (or input) to the output without missing any data.
+Reliable output is critical for file utilities, especially when used in scripts or pipelines.
+Summary:
+robust_write guarantees that every byte read from the input is written to the output, making the program robust and reliable for all use cases.
+

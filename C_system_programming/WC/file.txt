@@ -1,0 +1,3 @@
+If you use strcpy, you must be careful to adjust the buffer and string length, since the null terminator is already present.
+Using memcpy with len bytes gives you more precise control, especially when you want to add custom characters after the copied text.
+Summary:

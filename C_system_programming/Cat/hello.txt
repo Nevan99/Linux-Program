@@ -1,0 +1,6 @@
+Summary:
+Your error is directly related to a missing gcc-13 compiler.
+Install gcc-13 and rerun your build command specifying the correct compiler.
+If your guide doesn't mention compiler version matching, it needs updating for modern Ubuntu or kernel module builds.
+
+If you want, paste the guide or its link here, and I can review it for completeness and correctness for your situation.
